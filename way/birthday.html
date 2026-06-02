@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HAPPY BIRTHDAY MY LOVE, ANGELIKA ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght=700&family=Playfair+Display:ital,wght=0,400;0,600;1,400&family=Poppins:wght=300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 30%, #f0e6ff 70%, #fbc4ab 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .font-serif-luxury {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(244, 143, 177, 0.15);
+        }
+        /* Floating Hearts Styling */
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+            animation: floatUp 8s linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.1) rotate(360deg); opacity: 0; }
+        }
+        /* Sparkling Stars Styling */
+        .star-particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        /* Lightbox styling */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <div id="particle-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <div class="fixed top-4 right-4 z-50">
+        <button id="music-btn" class="glass-card w-11 h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center text-rose-500 hover:text-rose-600 shadow-lg transition-transform transform hover:scale-110 active:scale-95 focus:outline-none">
+            <i id="music-icon" class="fa-solid fa-music text-lg md:text-xl"></i>
+        </button>
+        <audio id="bg-music" loop>
+            <source src="aboutyou.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 z-10 select-none py-12">
+        <div class="glass-card p-6 mobile-p md:p-16 rounded-3xl max-w-3xl w-full">
+            <span class="text-rose-500 font-semibold uppercase tracking-widest text-xs md:text-sm block mb-3 animate-pulse">To My Universe</span>
+            <h1 class="font-serif-luxury text-3xl sm:text-4xl md:text-6xl font-bold text-rose-600 mb-4 drop-shadow-sm leading-tight">
+                Happy Birthday, My Love ❤️
+            </h1>
+            <p class="font-romantic text-xl sm:text-2xl md:text-4xl text-purple-700 mb-8 px-2">
+                To the most beautiful girl in my world, Angelika Magsino
+            </p>
+            <a href="#memories" class="inline-block bg-gradient-to-r from-rose-400 to-pink-500 text-white text-sm md:text-base px-6 py-3.5 md:px-8 md:py-4 rounded-full font-medium shadow-lg hover:shadow-xl transition-all duration-300 transform active:scale-95">
+                Open My Heart <i class="fa-solid fa-heart ml-2 animate-bounce"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="memories" class="py-16 px-4 relative z-10 max-w-6xl mx-auto">
+        <h2 class="font-serif-luxury text-2xl sm:text-3xl md:text-5xl text-center font-bold text-purple-900 mb-3">Our Beautiful Memories Together</h2>
+        <div class="w-16 md:w-24 h-1 bg-rose-400 mx-auto mb-10 rounded-full"></div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            <div class="bg-white p-3 pb-10 shadow-lg rounded-sm transform hover:rotate-1 hover:scale-102 transition-all duration-300 cursor-pointer" onclick="openLightbox('images/photo1.jpg')">
+                <div class="aspect-square bg-gray-100 overflow-hidden relative group">
+                   <img src="photo1.jpg" alt="Memory 1" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white"><i class="fa-solid fa-magnifying-glass-plus text-xl"></i></div>
+                </div>
+                <p class="font-romantic text-lg text-center text-gray-700 mt-3 px-1 truncate">Every day with you...</p>
+            </div>
+            <div class="bg-white p-3 pb-10 shadow-lg rounded-sm transform hover:rotate-1 hover:scale-102 transition-all duration-300 cursor-pointer" onclick="openLightbox('images/photo2.jpg')">
+                <div class="aspect-square bg-gray-100 overflow-hidden relative group">
+                    <img src="photo2.jpg" alt="Memory 2" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white"><i class="fa-solid fa-magnifying-glass-plus text-xl"></i></div>
+                </div>
+                <p class="font-romantic text-lg text-center text-gray-700 mt-3 px-1 truncate">Your beautiful smile</p>
+            </div>
+            <div class="bg-white p-3 pb-10 shadow-lg rounded-sm transform hover:rotate-1 hover:scale-102 transition-all duration-300 cursor-pointer" onclick="openLightbox('images/photo3.jpg')">
+                <div class="aspect-square bg-gray-100 overflow-hidden relative group">
+                    <img src="photo3.jpg" alt="Memory 3" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white"><i class="fa-solid fa-magnifying-glass-plus text-xl"></i></div>
+                </div>
+                <p class="font-romantic text-lg text-center text-gray-700 mt-3 px-1 truncate">My bebe</p>
+            </div>
+            <div class="bg-white p-3 pb-10 shadow-lg rounded-sm transform hover:rotate-1 hover:scale-102 transition-all duration-300 cursor-pointer" onclick="openLightbox('images/photo4.jpg')">
+                <div class="aspect-square bg-gray-100 overflow-hidden relative group">
+                    <img src="photo4.jpg" alt="Memory 4" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white"><i class="fa-solid fa-magnifying-glass-plus text-xl"></i></div>
+                </div>
+                <p class="font-romantic text-lg text-center text-gray-700 mt-3 px-1 truncate">Brightest moments</p>
+            </div>
+            <div class="bg-white p-3 pb-10 shadow-lg rounded-sm transform hover:rotate-1 hover:scale-102 transition-all duration-300 cursor-pointer" onclick="openLightbox('images/photo5.jpg')">
+                <div class="aspect-square bg-gray-100 overflow-hidden relative group">
+                    <img src="photo5.jpg" alt="Memory 5" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white"><i class="fa-solid fa-magnifying-glass-plus text-xl"></i></div>
+                </div>
+                <p class="font-romantic text-lg text-center text-gray-700 mt-3 px-1 truncate">Warmest laughter</p>
+            </div>
+            <div class="bg-white p-3 pb-10 shadow-lg rounded-sm transform hover:rotate-1 hover:scale-102 transition-all duration-300 cursor-pointer" onclick="openLightbox('images/photo6.jpg')">
+                <div class="aspect-square bg-gray-100 overflow-hidden relative group">
+                    <img src="photo6.jpg" alt="Memory 6" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white"><i class="fa-solid fa-magnifying-glass-plus text-xl"></i></div>
+                </div>
+                <p class="font-romantic text-lg text-center text-gray-700 mt-3 px-1 truncate">Our favorite chapters</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reasons" class="py-16 px-4 relative z-10 bg-white bg-opacity-20 backdrop-blur-sm">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="font-serif-luxury text-2xl sm:text-3xl md:text-5xl text-center font-bold text-purple-900 mb-3">Reasons Why I Love You</h2>
+            <div class="w-16 md:w-24 h-1 bg-rose-400 mx-auto mb-10 rounded-full"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="glass-card p-4 md:p-6 rounded-2xl flex items-center space-x-3.5 shadow-sm">
+                    <span class="text-2xl flex-shrink-0">❤️</span>
+                    <p class="font-medium text-sm md:text-base text-gray-800">Your smile brightens my darkest days</p>
+                </div>
+                <div class="glass-card p-4 md:p-6 rounded-2xl flex items-center space-x-3.5 shadow-sm">
+                    <span class="text-2xl flex-shrink-0">❤️</span>
+                    <p class="font-medium text-sm md:text-base text-gray-800">You make ordinary moments extraordinary</p>
+                </div>
+                <div class="glass-card p-4 md:p-6 rounded-2xl flex items-center space-x-3.5 shadow-sm">
+                    <span class="text-2xl flex-shrink-0">❤️</span>
+                    <p class="font-medium text-sm md:text-base text-gray-800">You support me when life gets difficult</p>
+                </div>
+                <div class="glass-card p-4 md:p-6 rounded-2xl flex items-center space-x-3.5 shadow-sm">
+                    <span class="text-2xl flex-shrink-0">❤️</span>
+                    <p class="font-medium text-sm md:text-base text-gray-800">You make me feel loved every day</p>
+                </div>
+                <div class="glass-card p-4 md:p-6 rounded-2xl flex items-center space-x-3.5 shadow-sm">
+                    <span class="text-2xl flex-shrink-0">❤️</span>
+                    <p class="font-medium text-sm md:text-base text-gray-800">You inspire me to become a better person</p>
+                </div>
+                <div class="glass-card p-4 md:p-6 rounded-2xl flex items-center space-x-3.5 shadow-sm">
+                    <span class="text-2xl flex-shrink-0">❤️</span>
+                    <p class="font-medium text-sm md:text-base text-gray-800">You are my safe place and my greatest blessing</p>
+                </div>
+                <div class="glass-card p-4 md:p-6 rounded-2xl flex items-center space-x-3.5 shadow-sm">
+                    <span class="text-2xl flex-shrink-0">❤️</span>
+                    <p class="font-medium text-sm md:text-base text-gray-800">You are my favorite person in the world</p>
+                </div>
+                <div class="glass-card p-4 md:p-6 rounded-2xl flex items-center space-x-3.5 shadow-sm">
+                    <span class="text-2xl flex-shrink-0">❤️</span>
+                    <p class="font-medium text-sm md:text-base text-gray-800">Because you are simply you</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="letter" class="py-16 px-4 relative z-10 max-w-4xl mx-auto">
+        <div class="glass-card p-5 sm:p-8 md:p-16 rounded-3xl shadow-xl border border-rose-200">
+            <h2 class="font-serif-luxury text-2xl sm:text-3xl md:text-5xl text-center font-bold text-rose-600 mb-2">A Letter From My Heart</h2>
+            <div class="w-12 h-0.5 bg-rose-300 mx-auto mb-8"></div>
+            
+            <div class="font-serif-luxury text-gray-800 leading-relaxed space-y-5 text-sm sm:text-base md:text-lg whitespace-pre-line text-justify px-1">
+                <span class="block font-semibold text-base sm:text-lg">Happy Birthday, My Love.</span>
+                Today is a very special day because it celebrates the day the most amazing person came into this world. My bebe, words will never be enough to express how grateful I am to have you in my life.
+
+                Thank you for every smile you've shared with me, every laugh we've enjoyed together, every memory we've created, and every moment you've stayed by my side. Life has become brighter, happier, and more meaningful because of you.
+
+                You entered my life and changed it in ways I never thought possible. You showed me what genuine love feels like. You gave me comfort during difficult times, happiness during ordinary days, and motivation to keep moving forward when things became challenging.
+
+                I admire your kindness, your beautiful heart, your strength, your intelligence, and the way you care for the people around you. Every day I spend with you reminds me how lucky I am to call you mine.
+                
+                Im sorry mahal if I can't give the things that you derserve I will always have a guilt on me for not being able to give you the things you are worthy of but I promise to always give you my best effort, my unwavering support, and all the love I have in my heart. I will work hard to create a future together that is filled with happiness, security and love for you.
+
+                As you celebrate another year of your life today, I want you to know how much you are loved, appreciated, and cherished. I pray that all your dreams come true, that your heart remains happy, and that success follows you wherever life takes you.
+
+                No matter how much time passes, my love for you will continue to grow. I promise to keep supporting you, caring for you, and making beautiful memories with you. I promise to stand beside you during the good days and the difficult ones.
+
+                Thank you for being my best friend, my partner, my happiness, my comfort, and the love of my life.
+
+                You are one of the greatest blessings that has ever happened to me.
+
+                Happy Birthday, my beautiful Angelika.
+
+                I love you more than words can explain, more than distance can measure, and more than time can count.
+
+                <span class="block text-right font-romantic text-2xl text-rose-600 mt-6">Forever yours,</span>
+                <span class="block text-right font-romantic text-2xl font-bold text-rose-600">Jefferson ❤️</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="countdown" class="py-16 px-4 relative z-10 text-center">
+        <div class="max-w-4xl mx-auto glass-card p-5 sm:p-10 rounded-3xl shadow-xl">
+            <h2 class="font-serif-luxury text-2xl sm:text-3xl md:text-5xl font-bold text-purple-900 mb-1">Our Love Story</h2>
+            <p class="text-[10px] sm:text-xs tracking-widest uppercase text-purple-600 mb-6 font-medium">Every Single Second Matters With You</p>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="p-3 bg-white bg-opacity-50 rounded-xl shadow-inner">
+                    <span id="days" class="font-serif-luxury text-2xl sm:text-4xl md:text-5xl font-bold text-rose-500 block">00</span>
+                    <span class="text-[10px] uppercase font-medium text-gray-500 tracking-wider">Days Together</span>
+                </div>
+                <div class="p-3 bg-white bg-opacity-50 rounded-xl shadow-inner">
+                    <span id="hours" class="font-serif-luxury text-2xl sm:text-4xl md:text-5xl font-bold text-rose-500 block">00</span>
+                    <span class="text-[10px] uppercase font-medium text-gray-500 tracking-wider">Hours Together</span>
+                </div>
+                <div class="p-3 bg-white bg-opacity-50 rounded-xl shadow-inner">
+                    <span id="minutes" class="font-serif-luxury text-2xl sm:text-4xl md:text-5xl font-bold text-rose-500 block">00</span>
+                    <span class="text-[10px] uppercase font-medium text-gray-500 tracking-wider">Minutes Together</span>
+                </div>
+                <div class="p-3 bg-white bg-opacity-50 rounded-xl shadow-inner">
+                    <span id="seconds" class="font-serif-luxury text-2xl sm:text-4xl md:text-5xl font-bold text-rose-500 block">00</span>
+                    <span class="text-[10px] uppercase font-medium text-gray-500 tracking-wider">Seconds Together</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dreams" class="py-16 px-4 relative z-10 max-w-5xl mx-auto">
+        <h2 class="font-serif-luxury text-2xl sm:text-3xl md:text-5xl text-center font-bold text-purple-900 mb-3">Our Future Dreams</h2>
+        <div class="w-16 md:w-24 h-1 bg-rose-400 mx-auto mb-10 rounded-full"></div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 justify-center">
+            <div class="glass-card p-6 rounded-2xl text-center shadow-md">
+                <div class="text-3xl mb-3">🏡</div>
+                <h3 class="font-serif-luxury text-lg font-bold text-gray-800">Build our dream home</h3>
+            </div>
+            <div class="glass-card p-6 rounded-2xl text-center shadow-md">
+                <div class="text-3xl mb-3">✈️</div>
+                <h3 class="font-serif-luxury text-lg font-bold text-gray-800">Travel the world together</h3>
+            </div>
+            <div class="glass-card p-6 rounded-2xl text-center shadow-md">
+                <div class="text-3xl mb-3">🎓</div>
+                <h3 class="font-serif-luxury text-lg font-bold text-gray-800">Achieve our goals together</h3>
+            </div>
+            <div class="glass-card p-6 rounded-2xl text-center shadow-md lg:col-start-1 lg:ml-auto lg:w-[calc(150%-1.5rem)] w-full">
+                <div class="text-3xl mb-3">💍</div>
+                <h3 class="font-serif-luxury text-lg font-bold text-gray-800">Grow old together</h3>
+            </div>
+            <div class="glass-card p-6 rounded-2xl text-center shadow-md lg:col-start-3 lg:mr-auto lg:w-full w-full">
+                <div class="text-3xl mb-3">❤️</div>
+                <h3 class="font-serif-luxury text-lg font-bold text-gray-800">Create endless memories together</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="wishes" class="py-16 px-4 relative z-10 overflow-hidden">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="font-serif-luxury text-2xl sm:text-3xl md:text-5xl text-center font-bold text-purple-900 mb-3">My Birthday Wishes For You</h2>
+            <div class="w-16 md:w-24 h-1 bg-rose-400 mx-auto mb-10 rounded-full"></div>
+            
+            <div class="flex flex-wrap justify-center gap-3 px-1 text-xs sm:text-sm">
+                <span class="glass-card px-4 py-2.5 rounded-full font-medium text-rose-600 shadow-sm animate-bounce" style="animation-delay: 0.1s;">"I wish you happiness."</span>
+                <span class="glass-card px-4 py-2.5 rounded-full font-medium text-purple-600 shadow-sm animate-bounce" style="animation-delay: 0.3s;">"I wish you success."</span>
+                <span class="glass-card px-4 py-2.5 rounded-full font-medium text-pink-600 shadow-sm animate-bounce" style="animation-delay: 0.5s;">"I wish you good health."</span>
+                <span class="glass-card px-4 py-2.5 rounded-full font-medium text-indigo-600 shadow-sm animate-bounce" style="animation-delay: 0.2s;">"I wish you peace."</span>
+                <span class="glass-card px-4 py-2.5 rounded-full font-medium text-rose-600 shadow-sm animate-bounce" style="animation-delay: 0.6s;">"I wish you endless smiles."</span>
+                <span class="glass-card px-4 py-2.5 rounded-full font-medium text-purple-600 shadow-sm animate-bounce" style="animation-delay: 0.4s;">"I wish you all your dreams."</span>
+                <span class="glass-card px-5 py-3 rounded-full font-medium bg-gradient-to-r from-rose-400 to-pink-400 text-white text-center shadow-md animate-pulse w-full sm:w-auto">"And most of all, I wish we continue making memories together."</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="final" class="py-16 px-4 relative z-10 text-center min-h-screen flex flex-col items-center justify-center">
+        <div class="glass-card p-6 sm:p-12 md:p-16 rounded-3xl max-w-3xl w-full shadow-2xl border-2 border-white">
+            <h2 class="font-serif-luxury text-2xl sm:text-4xl md:text-6xl font-bold text-rose-600 mb-5 drop-shadow-sm leading-tight">
+                Happy Birthday, Angelika Magsino ❤️
+            </h2>
+            <p class="font-romantic text-xl sm:text-2xl md:text-4xl text-purple-800 mb-8 italic">
+                "You are my favorite chapter, my favorite person, and my favorite forever."
+            </p>
+            <button id="love-forever-btn" class="bg-gradient-to-r from-rose-500 to-pink-600 text-white text-base md:text-lg font-semibold px-8 py-4 md:px-10 md:py-5 rounded-full shadow-xl transform active:scale-95 transition-all focus:outline-none">
+                I Love You Forever <i class="fa-solid fa-heart-circle-check ml-2"></i>
+            </button>
+        </div>
+    </section>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Enlarged view" class="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl border-2 border-white">
+    </div>
+
+    <script>
+        // --- 1. Background Particles & Twinkling Stars Generation ---
+        const particleContainer = document.getElementById('particle-container');
+        const heartIcons = ['❤️', '💖', '💝', '💕', '🌸'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-particle text-sm md:text-xl';
+            heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            const scale = Math.random() * 0.6 + 0.4;
+            heart.style.transform = `scale(${scale})`;
+            heart.style.animationDuration = Math.random() * 4 + 6 + 's'; 
+            
+            particleContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+
+        function createStar() {
+            const star = document.createElement('div');
+            star.className = 'star-particle';
+            const size = Math.random() * 2 + 1.5;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            
+            particleContainer.appendChild(star);
+        }
+
+        // Reduced count for super smooth performance on mobile devices
+        setInterval(createHeart, 600);
+        for(let i=0; i<35; i++) { createStar(); }
+
+
+        // --- 2. Live Countdown Clock Logic (Set to April 23, 2025) ---
+        const relationshipStartDate = new Date('2025-04-23T00:00:00'); 
+
+        function updateCountdown() {
+            const now = new Date();
+            const difference = now - relationshipStartDate;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+
+        // --- 3. Lightbox Media Previews ---
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = src;
+            lightbox.style.display = 'flex';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+
+        // --- 4. Ambient Background Music Player Setup ---
+        const audio = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        const musicIcon = document.getElementById('music-icon');
+
+        musicBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().catch(e => console.log("Audio standard mobile browser interaction policy triggered."));
+                musicIcon.className = "fa-solid fa-heartbeat text-lg md:text-xl animate-pulse";
+            } else {
+                audio.pause();
+                musicIcon.className = "fa-solid fa-music text-lg md:text-xl";
+            }
+        });
+
+
+        // --- 5. Interactive Explosion Confetti Effects ---
+        const finalBtn = document.getElementById('love-forever-btn');
+        
+        finalBtn.addEventListener('click', () => {
+            var defaults = { spread: 360, ticks: 70, gravity: 0.9, decay: 0.94, startVelocity: 25, colors: ['#ff0a54', '#ff477e', '#ff7096', '#ff85a1', '#fbb1bd', '#f9bec7'] };
+            
+            confetti({ ...defaults, particleCount: 50, scalar: 1.1, shapes: ['heart'] });
+            confetti({ ...defaults, particleCount: 30, scalar: 0.7 });
+            
+            setTimeout(() => {
+                confetti({ ...defaults, particleCount: 40, scalar: 1.1, shapes: ['heart'] });
+            }, 250);
+        });
+    </script>
+</body>
+</html>
+
+```
